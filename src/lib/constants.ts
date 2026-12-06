@@ -24,7 +24,7 @@ export const links = {
   telegram: "https://t.me/Mi3hon",
   github: "https://github.com/Mith9n",
   linkedin: "https://www.linkedin.com/in/maruf-hasan-mithon",
-  resume: "/resume/Maruf_Hasan_Mithon_Resume.pdf",
+  resume: "/resources/resume/Maruf_Hasan_Mithon_Resume.pdf",
   avatar: "/resources/avatar/profile_img.jpeg",
   ogImage: "/30-min.png",
 } as const;

@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(person.siteUrl),
+  metadataBase: new URL("https://30-minute-meeting.vercel.app/30-min"),
 
   title: "Book a Free 30-Minute Call",
 
