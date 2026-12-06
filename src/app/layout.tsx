@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { person } from "@/lib/constants";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -33,8 +32,7 @@ export const metadata: Metadata = {
     title: "Book a Free 30-Minute Call",
     description:
       "A quick 30-minute call to discuss your project, ideas, and how we can work together.",
-    url: "https://30-minute-meeting.vercel.app/30-min",
-    type: "website",
+      type: "website",
   },
 };
 
