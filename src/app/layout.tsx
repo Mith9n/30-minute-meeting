@@ -23,14 +23,19 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(person.siteUrl),
-  title: {
-    default: `${person.name} — Book a Free 30-Min Call`,
-    template: `%s`,
-  },
+
+  title: "Book a Free 30-Minute Call",
+
   description:
-    "Open for collaboration, opportunities, and new connections. Book a free 30-minute call with Maruf Hasan Mithon.",
-  authors: [{ name: person.name, url: person.siteUrl }],
-  creator: person.name,
+    "A quick 30-minute call to discuss your project, ideas, and how we can work together.",
+
+  openGraph: {
+    title: "Book a Free 30-Minute Call",
+    description:
+      "A quick 30-minute call to discuss your project, ideas, and how we can work together.",
+    url: "https://30-minute-meeting.vercel.app/30-min",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
