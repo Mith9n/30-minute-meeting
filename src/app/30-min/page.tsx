@@ -17,7 +17,6 @@ export const metadata: Metadata = {
     description: bookingPage.seoDescription,
     type: "website",
     url: `${person.siteUrl}${links.booking}`,
-    siteName: person.name,
     images: [
       {
         url: links.ogImage,

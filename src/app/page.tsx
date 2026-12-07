@@ -31,7 +31,6 @@ export const metadata: Metadata = {
     description: homePage.seoDescription,
     type: "profile",
     url: person.siteUrl,
-    siteName: person.name,
     images: [
       {
         url: links.ogImage,

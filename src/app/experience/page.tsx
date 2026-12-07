@@ -20,7 +20,6 @@ export const metadata: Metadata = {
     description: seoDescription,
     type: "website",
     url: `${person.siteUrl}${links.experience}`,
-    siteName: person.name,
     images: [
       {
         url: links.ogImage,

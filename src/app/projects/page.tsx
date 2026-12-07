@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     description: seoDescription,
     type: "website",
     url: `${person.siteUrl}${links.projects}`,
-    siteName: person.name,
     images: [
       {
         url: links.ogImage,

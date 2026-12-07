@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { links, person } from "@/lib/constants";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -21,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://30-minute-meeting.vercel.app"),
+  metadataBase: new URL(person.siteUrl),
 
   title: "Book a Free 30-Minute Call",
 
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://30-minute-meeting.vercel.app/brand/30-minute-meeting.webp",
+        url: `${person.siteUrl}${links.ogImage}`,
         width: 1600,
         height: 900,
         alt: "30-Minute Meeting",
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     title: "Book a Free 30-Minute Call",
     description:
       "A quick 30-minute call to discuss your project, ideas, and how we can work together.",
-    images: ["https://30-minute-meeting.vercel.app/brand/30-minute-meeting.webp"],
+    images: [`${person.siteUrl}${links.ogImage}`],
   },
 };
 

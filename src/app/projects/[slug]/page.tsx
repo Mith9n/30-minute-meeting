@@ -35,7 +35,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: project.description,
       type: "article",
       url,
-      siteName: person.name,
       images: [project.thumbnail ?? links.ogImage],
     },
     twitter: {

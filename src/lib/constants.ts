@@ -6,7 +6,7 @@
 export const person = {
   name: "Maruf Hasan Mithon",
   role: "Full Stack Developer",
-  siteUrl: "https://mith9n.netlify.app",
+  siteUrl: "https://30-minute-meeting.vercel.app",
   timezone: "Asia/Dhaka",
   location: "Gazipur, Bangladesh",
   email: "marufmithon09@gmail.com",
