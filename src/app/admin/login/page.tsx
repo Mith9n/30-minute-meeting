@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Lock } from "lucide-react";
-import BackgroundGlow from "@/components/BackgroundGlow";
 import AdminLoginForm from "@/components/AdminLoginForm";
 import { adminLogin, links } from "@/lib/constants";
 import { hasAdminSession } from "@/lib/adminAuth";
@@ -19,10 +18,9 @@ export default async function AdminLoginPage() {
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-20">
-      <BackgroundGlow />
 
       <div className="relative z-10 w-full max-w-[420px]">
-        <div className="rounded-3xl border border-white/8 bg-surface/85 p-6 shadow-[0_16px_44px_rgba(120,30,200,0.15)] backdrop-blur-md sm:p-8">
+        <div className="rounded-3xl border border-line bg-white p-6 shadow-[0_16px_44px_rgba(120,30,200,0.15)] backdrop-blur-md sm:p-8">
           <span className="inline-flex size-11 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10">
             <Lock className="size-5 text-accent" strokeWidth={1.75} aria-hidden="true" />
           </span>
@@ -31,7 +29,7 @@ export default async function AdminLoginPage() {
             {adminLogin.kicker}
           </p>
 
-          <h1 className="font-display mt-2 text-2xl font-medium tracking-tight text-white sm:text-3xl">
+          <h1 className="font-display mt-2 text-2xl font-medium tracking-tight text-ink sm:text-3xl">
             {adminLogin.title}{" "}
             <span className="text-accent">{adminLogin.highlight}</span>
           </h1>
@@ -44,7 +42,7 @@ export default async function AdminLoginPage() {
 
           <Link
             href={links.home}
-            className="mt-6 inline-block font-mono text-[10px] tracking-[0.12em] text-white/45 uppercase transition-colors hover:text-white"
+            className="mt-6 inline-block font-mono text-[10px] tracking-[0.12em] text-ink/45 uppercase transition-colors hover:text-ink"
           >
             {adminLogin.backHome}
           </Link>

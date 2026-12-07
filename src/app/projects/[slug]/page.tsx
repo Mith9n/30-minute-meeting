@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Lock } from "lucide-react";
-import BackgroundGlow from "@/components/BackgroundGlow";
 import { GitHubIcon } from "@/components/icons";
 import DockNav from "@/components/DockNav";
 import MobileMenu from "@/components/MobileMenu";
@@ -55,8 +54,7 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden pb-32 md:pb-20">
-      <BackgroundGlow />
+    <main className="relative min-h-screen overflow-x-hidden pb-32 md:pb-20 md:pl-[168px]">
       <DockNav />
       <MobileMenu />
       <ResumeButton withTalk />
@@ -64,7 +62,7 @@ export default async function ProjectPage({ params }: Params) {
       <div className="relative z-10 mx-auto flex w-full max-w-[900px] flex-col px-5 pt-24 sm:px-6 sm:pt-28 md:pt-32">
         <Link
           href={links.projects}
-          className="inline-flex w-fit items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-muted uppercase transition-colors hover:text-white sm:text-[11px]"
+          className="inline-flex w-fit items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-muted uppercase transition-colors hover:text-ink sm:text-[11px]"
         >
           <ArrowLeft className="size-3.5" strokeWidth={2} aria-hidden="true" />
           All projects
@@ -72,9 +70,9 @@ export default async function ProjectPage({ params }: Params) {
 
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] tracking-[0.14em] uppercase">
           <span className="text-accent">{project.categories.join(" · ")}</span>
-          <span className="text-white/30">/</span>
-          <span className="text-white/50">{project.year}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-white/70">
+          <span className="text-ink/30">/</span>
+          <span className="text-ink/50">{project.year}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-[#f3eff8] px-2.5 py-1 text-ink/70">
             {project.repo === "private" ? (
               <Lock className="size-2.5" strokeWidth={2} aria-hidden="true" />
             ) : (
@@ -83,14 +81,14 @@ export default async function ProjectPage({ params }: Params) {
             {project.repo === "private" ? "Private repo" : "Public repo"}
           </span>
           {project.status === "running" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-white/70">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-[#f3eff8] px-2.5 py-1 text-ink/70">
               <span className="size-1.5 rounded-full bg-[#4ade80]" />
               Running
             </span>
           )}
         </div>
 
-        <h1 className="font-display mt-4 text-3xl leading-[1.12] font-medium tracking-tight text-white sm:text-4xl md:text-[52px]">
+        <h1 className="font-display mt-4 text-3xl leading-[1.12] font-medium tracking-tight text-ink sm:text-4xl md:text-[52px]">
           {project.title}
         </h1>
 
@@ -99,7 +97,7 @@ export default async function ProjectPage({ params }: Params) {
         </p>
 
         {/* Preview */}
-        <div className="relative mt-9 aspect-[16/7] w-full overflow-hidden rounded-3xl border border-white/8 bg-[linear-gradient(150deg,#170a26_0%,#0b0711_55%,#1d0b31_100%)]">
+        <div className="relative mt-9 aspect-[16/7] w-full overflow-hidden rounded-3xl border border-line bg-[#f2eff7]">
           {project.thumbnail ? (
             <Image
               src={project.thumbnail}
@@ -111,7 +109,7 @@ export default async function ProjectPage({ params }: Params) {
             />
           ) : (
             <div className="flex size-full items-center justify-center">
-              <span className="font-mono text-[11px] tracking-[0.18em] text-white/35 uppercase">
+              <span className="font-mono text-[11px] tracking-[0.18em] text-ink/35 uppercase">
                 {project.title.split(" — ")[0]}
               </span>
             </div>
@@ -143,7 +141,7 @@ export default async function ProjectPage({ params }: Params) {
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-white/80 uppercase"
+                  className="rounded-md border border-line bg-[#f3eff8] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-ink/80 uppercase"
                 >
                   {tech}
                 </span>
@@ -158,13 +156,13 @@ export default async function ProjectPage({ params }: Params) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#c770ff] bg-[linear-gradient(180deg,#b53bff_0%,#8b16db_100%)] px-5 py-3 text-sm font-bold text-[#1a0a2a] shadow-[0_0_24px_rgba(166,36,245,0.24)] transition-transform duration-300 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/10 plum-gradient px-5 py-3 text-sm font-bold text-white shadow-[0_0_24px_rgba(166,36,245,0.24)] transition-transform duration-300 hover:-translate-y-0.5"
             >
               Live link
               <ArrowUpRight className="size-4" strokeWidth={2.25} aria-hidden="true" />
             </a>
           ) : (
-            <span className="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 font-mono text-[11px] tracking-[0.12em] text-white/45 uppercase">
+            <span className="rounded-xl border border-line bg-[#f3eff8] px-5 py-3 font-mono text-[11px] tracking-[0.12em] text-ink/45 uppercase">
               Live link pending
             </span>
           )}
@@ -174,7 +172,7 @@ export default async function ProjectPage({ params }: Params) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.06] px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:shadow-[0_0_22px_rgba(166,36,245,0.16)]"
+              className="inline-flex items-center gap-2 rounded-xl border border-ink/15 bg-[#f3eff8] px-5 py-3 text-sm font-bold text-ink backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-[0_0_22px_rgba(166,36,245,0.16)]"
             >
               <GitHubIcon className="size-4" />
               GitHub
@@ -183,7 +181,7 @@ export default async function ProjectPage({ params }: Params) {
 
           <Link
             href={links.booking}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/12 px-5 py-3 text-sm font-bold text-white/80 transition-colors hover:border-white/30 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-ink/15 px-5 py-3 text-sm font-bold text-ink/80 transition-colors hover:border-ink/30 hover:text-ink"
           >
             Sit with me
             <ArrowUpRight className="size-4" strokeWidth={2} aria-hidden="true" />

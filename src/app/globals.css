@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-page: #050407;
-  --color-surface: #0b0711;
-  --color-accent: #a624f5;
-  --color-accent-light: #c770ff;
-  --color-accent-deep: #8b16db;
-  --color-muted: #a89fb8;
+  --color-page: #fbfafc;
+  --color-surface: #ffffff;
+  --color-accent: #6a0fb0;
+  --color-accent-light: #8b2fd0;
+  --color-accent-deep: #3f0866;
+  --color-muted: #57535f;
+
+  /* Light "paper" palette used by the home page */
+  --color-paper: #fbfafc;
+  --color-ink: #0d0a12;
+  --color-accent-soft: #f5ecfe;
+  --color-line: #e8e4ee;
 }
 
 @theme inline {
@@ -19,19 +25,24 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
     background-color: var(--color-page);
-    color: #ffffff;
+    background-image:
+      linear-gradient(to right, rgba(13, 10, 18, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(13, 10, 18, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-attachment: fixed;
+    color: #0d0a12;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: rgba(166, 36, 245, 0.4);
-    color: #ffffff;
+    background: rgba(166, 36, 245, 0.18);
+    color: #0d0a12;
   }
 
   :focus-visible {
@@ -73,6 +84,39 @@
 
 .pulse-dot {
   animation: pulse-dot 2.6s ease-in-out infinite;
+}
+
+/* Blackish-purple gradient for primary surfaces (buttons, bars, banners). */
+.plum-gradient {
+  background-image: linear-gradient(
+    135deg,
+    #14051f 0%,
+    #3a0a63 55%,
+    #6a0fb0 100%
+  );
+}
+
+/* Same blackish-purple family, weighted toward the bright purples so it reads as colour on white. */
+.plum-text {
+  background-image: linear-gradient(
+    120deg,
+    #3f0866 0%,
+    #6a0fb0 50%,
+    #8b2fd0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(12, 21, 18, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 21, 18, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
 }
 
 .grain {

@@ -41,7 +41,7 @@ export const projects: Project[] = [
       "A marketplace where couples discover wedding vendors, compare services and send booking requests that vendors track from enquiry to confirmation.",
     year: 2026,
     categories: ["Full Stack", "E-Commerce"],
-    thumbnail: "/resources/projects/yesly.webp",
+    thumbnail: "/resources/projects/yesly-home.webp",
     repo: "public",
     status: "running",
     liveUrl: "https://yesly-client-site.vercel.app",

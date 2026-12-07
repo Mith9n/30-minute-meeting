@@ -4,32 +4,21 @@ import Link from "next/link";
 import type { ComponentType } from "react";
 import {
   ArrowUpRight,
-  Award,
-  Briefcase,
   Check,
   Clock,
-  GraduationCap,
   Layers,
   Mail,
   MapPin,
   Send,
   Sparkles,
 } from "lucide-react";
-import BackgroundGlow from "@/components/BackgroundGlow";
 import DockNav from "@/components/DockNav";
 import MobileMenu from "@/components/MobileMenu";
 import HomeStickyCta from "@/components/HomeStickyCta";
 import ResumeButton from "@/components/ResumeButton";
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/icons";
-import {
-  achievements,
-  education,
-  experience,
-  homePage,
-  links,
-  person,
-  skillGroups,
-} from "@/lib/constants";
+import { techIcons } from "@/components/tech-icons";
+import { homePage, links, person, skillGroups } from "@/lib/constants";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -46,8 +35,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: links.ogImage,
-        width: 1200,
-        height: 627,
+        width: 1600,
+        height: 900,
         alt: homePage.seoTitle,
       },
     ],
@@ -59,6 +48,8 @@ export const metadata: Metadata = {
     images: [links.ogImage],
   },
 };
+
+const featured = projects[0];
 
 type SocialLink = {
   label: string;
@@ -74,51 +65,48 @@ const socials: SocialLink[] = [
   { label: "Email", href: `mailto:${person.email}`, Icon: Mail },
 ];
 
-const featured = projects[0];
-const stack = Array.from(new Set(experience.flatMap((job) => job.stack)));
-
 function SectionHeading({
-  kicker,
   title,
   highlight,
 }: {
-  kicker: string;
   title: string;
   highlight?: string;
 }) {
   return (
-    <div className="flex flex-col gap-2.5">
-      <p className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase sm:text-[11px]">
-        {kicker}
-      </p>
-      <h2 className="font-display max-w-[860px] text-2xl leading-[1.12] font-medium tracking-tight text-white sm:text-3xl md:text-[40px]">
-        {title}{" "}
-        {highlight && <span className="text-accent">{highlight}</span>}
-      </h2>
-    </div>
+    <h2 className="font-display max-w-[820px] text-[26px] leading-[1.14] font-medium tracking-tight text-ink sm:text-[34px] md:text-[40px]">
+      {title} {highlight && <span className="text-accent">{highlight}</span>}
+    </h2>
   );
 }
 
+const primaryButton =
+  "inline-flex items-center gap-2 plum-gradient rounded-xl px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110";
+
+const secondaryButton =
+  "inline-flex items-center gap-2 rounded-xl border border-ink/15 bg-[#f3eff8] px-5 py-3 text-sm font-bold text-ink backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-[#f3eff8]";
+
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden pb-52 md:pb-32">
-      <BackgroundGlow />
-      <DockNav raised />
+    <main className="relative min-h-screen overflow-x-hidden pb-32 text-ink md:pb-32 md:pl-[168px]">
+      <DockNav raised light />
       <MobileMenu />
-      <ResumeButton withTalk />
+      <ResumeButton withTalk light />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col px-5 pt-24 sm:px-6 sm:pt-28 md:pt-32">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col px-5 pt-24 sm:px-6 sm:pt-28 md:pt-24">
         {/* Hero */}
         <header className="flex flex-col">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-white/70 uppercase backdrop-blur-md">
-            <span className="pulse-dot size-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-accent/25 bg-accent-soft px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-accent-deep uppercase">
+            <span
+              className="size-1.5 rounded-full bg-accent"
+              aria-hidden="true"
+            />
             {homePage.badge}
           </p>
 
-          <h1 className="font-display mt-6 text-[30px] leading-[1.1] font-medium tracking-tight text-white sm:text-[44px] md:text-[60px]">
+                    <h1 className="mt-6 font-display text-[32px] leading-[1.12] font-medium tracking-tight text-ink sm:text-5xl md:text-[62px]">
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span>{homePage.heroHey}</span>
-              <span className="inline-flex size-[0.78em] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(140deg,#c770ff,#8b16db_55%,#3b0764)] p-[2px]">
+              <span className="inline-flex size-[0.8em] shrink-0 items-center justify-center rounded-full bg-white p-[2px] ring-2 ring-accent/20">
                 <Image
                   src={links.avatar}
                   alt={person.name}
@@ -128,22 +116,26 @@ export default function Home() {
                   className="size-full rounded-full object-cover"
                 />
               </span>
-              <span>{homePage.heroName}</span>
+              <span className="plum-text inline-block">{homePage.heroName}</span>
             </span>
 
-            <span className="mt-1 block text-white">{homePage.heroRole}</span>
+            <span className="mt-1 block text-ink">{homePage.heroRole}</span>
 
             <span className="mt-2 flex items-start gap-2.5">
-              <span className="mt-[0.28em] inline-flex size-[0.6em] shrink-0 items-center justify-center rounded-[0.18em] border border-white/12 bg-white/[0.06]">
-                <Layers className="size-[0.38em] text-accent" strokeWidth={2} aria-hidden="true" />
+              <span className="mt-[0.3em] inline-flex size-[0.58em] shrink-0 items-center justify-center rounded-[0.18em] bg-accent-soft ring-1 ring-accent/20">
+                <Layers
+                  className="size-[0.36em] text-accent-deep"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
               </span>
               <span>{homePage.heroLineOne}</span>
             </span>
 
             <span className="mt-0.5 flex items-start gap-2.5">
-              <span className="mt-[0.28em] inline-flex size-[0.6em] shrink-0 items-center justify-center rounded-[0.18em] border border-white/12 bg-white/[0.06]">
+              <span className="mt-[0.3em] inline-flex size-[0.58em] shrink-0 items-center justify-center rounded-[0.18em] bg-accent-soft ring-1 ring-accent/20">
                 <Sparkles
-                  className="size-[0.38em] text-accent"
+                  className="size-[0.36em] text-accent-deep"
                   strokeWidth={2}
                   aria-hidden="true"
                 />
@@ -160,25 +152,42 @@ export default function Home() {
                 target={href.startsWith("mailto:") ? undefined : "_blank"}
                 rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                 aria-label={label}
-                className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:text-white"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-ink/15 bg-[#f3eff8] text-ink/70 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-[#f3eff8] hover:text-ink"
               >
                 <Icon className="size-4" />
               </a>
             ))}
           </div>
 
-          <p className="mt-7 max-w-[700px] text-sm leading-relaxed text-white/80 sm:text-base">
+          <p className="mt-7 max-w-[700px] text-sm leading-relaxed text-muted sm:text-base">
             {homePage.intro}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-muted sm:text-xs">
+          <div className="mt-5 flex flex-wrap items-center gap-1.5">
+            {homePage.heroTech.map((tech) => {
+              const Icon = techIcons[tech];
+              return (
+                <span
+                  key={tech}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-ink/15 bg-[#f3eff8] px-2 py-1 font-mono text-[10px] tracking-[0.06em] text-ink/70 uppercase"
+                >
+                  {Icon && (
+                    <Icon className="size-3 shrink-0 text-accent-deep" />
+                  )}
+                  {tech}
+                </span>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-ink/55 sm:text-xs">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
               {person.location}
             </span>
             <a
               href={`mailto:${person.email}`}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
             >
               <Mail className="size-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
               {person.email}
@@ -190,17 +199,11 @@ export default function Home() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href={links.booking}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#c770ff] bg-[linear-gradient(180deg,#b53bff_0%,#8b16db_100%)] px-5 py-3 text-sm font-bold text-[#1a0a2a] shadow-[0_0_24px_rgba(166,36,245,0.24)] transition-transform duration-300 hover:-translate-y-0.5"
-            >
+            <Link href={links.booking} className={primaryButton}>
               Wanna talk?
               <ArrowUpRight className="size-4" strokeWidth={2.25} aria-hidden="true" />
             </Link>
-            <Link
-              href={links.projects}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.06] px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:shadow-[0_0_22px_rgba(166,36,245,0.16)]"
-            >
+            <Link href={links.projects} className={secondaryButton}>
               See projects
               <ArrowUpRight className="size-4" strokeWidth={2} aria-hidden="true" />
             </Link>
@@ -208,125 +211,110 @@ export default function Home() {
         </header>
 
         {/* About */}
-        <section id="about" className="mt-16 scroll-mt-24 border-t border-white/8 pt-10 md:mt-20">
-          <p className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase sm:text-[11px]">
-            {homePage.aboutKicker}
-          </p>
-
-          <div className="mt-6 flex max-w-[860px] flex-col gap-4">
-            {homePage.about.map((item) => (
-              <p key={item.lead} className="text-sm leading-relaxed text-muted sm:text-base">
-                <strong className="font-display font-medium text-white">{item.lead}</strong>{" "}
-                {item.body}
-              </p>
-            ))}
-          </div>
-
-          <p className="mt-6 max-w-[700px] border-l border-white/10 pl-4 font-mono text-[11px] leading-relaxed text-white/45">
-            {homePage.aboutNote}
-          </p>
-        </section>
-
-        {/* Experience */}
-        <section id="experience" className="mt-16 scroll-mt-24 md:mt-20">
+        <section id="about" className="mt-16 scroll-mt-24 border-t border-line pt-10 md:mt-20">
           <SectionHeading
-            kicker={homePage.experienceKicker}
-            title={homePage.experienceTitle}
-            highlight={homePage.experienceHighlight}
+            title={homePage.aboutTitle}
+            highlight={homePage.aboutHighlight}
           />
 
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-white/75 uppercase"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-col gap-4">
-            {experience.map((job) => (
-              <article
-                key={`${job.company}-${job.role}`}
-                className="rounded-3xl border border-white/8 bg-surface/80 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-accent/30 sm:p-7"
-              >
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10">
-                      <Briefcase
-                        className="size-5 text-accent"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {homePage.aboutTimeline.map((item, index) => {
+              const isLatest = index === homePage.aboutTimeline.length - 1;
+              return (
+                <li
+                  key={item.label}
+                  className={
+                    isLatest
+                      ? "flex flex-col rounded-2xl border border-accent/25 bg-accent-soft p-5 sm:col-span-2 sm:p-6"
+                      : "group flex flex-col rounded-2xl border border-line bg-white p-5 transition-colors duration-300 hover:border-accent/35"
+                  }
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="size-1.5 shrink-0 rounded-full bg-accent"
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-accent-deep uppercase">
+                      {item.period}
                     </span>
-                    <div>
-                      <h3 className="text-base font-bold tracking-tight text-white sm:text-lg">
-                        {job.role}
-                      </h3>
-                      <p className="text-sm text-muted">{job.company}</p>
-                    </div>
                   </div>
+                  <p className="font-display mt-2.5 text-lg leading-snug font-medium tracking-tight text-ink">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/65">
+                    {item.body}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
 
-                  <span className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-white/70 uppercase">
-                    {job.current && <span className="size-1.5 rounded-full bg-[#4ade80]" />}
-                    {job.period}
+          <blockquote className="mt-3 rounded-2xl border border-line bg-white p-5 sm:p-6">
+            <p className="font-display text-base leading-snug font-medium tracking-tight text-ink italic sm:text-lg">
+              “{homePage.aboutQuote}”
+            </p>
+          </blockquote>
+        </section>
+
+        {/* Featured project */}
+        {featured && (
+          <section id="featured" className="mt-16 scroll-mt-24 md:mt-24">
+            <SectionHeading
+              title={homePage.experienceTitle}
+              highlight={homePage.experienceHighlight}
+            />
+            <p className="mt-4 max-w-[680px] text-sm leading-relaxed text-ink/70 sm:text-base">
+              {homePage.intro}
+            </p>
+
+            {featured.techStack && (
+              <div className="mt-5 flex flex-wrap items-center gap-1.5">
+                {featured.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-line bg-white px-2 py-1 font-mono text-[10px] tracking-[0.06em] text-ink/70 uppercase"
+                  >
+                    {tech}
                   </span>
-                </div>
+                ))}
+              </div>
+            )}
 
-                <p className="mt-5 text-sm leading-relaxed text-white/80">{job.summary}</p>
-
-                <ul className="mt-4 flex flex-col gap-2.5">
-                  {job.points.map((point) => (
-                    <li key={point} className="flex gap-2.5 text-sm leading-relaxed text-muted">
-                      <span
-                        className="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-
-          {/* Featured project */}
-          {featured && (
-            <article className="mt-4 overflow-hidden rounded-3xl border border-white/8 bg-surface/80 backdrop-blur-sm transition-colors duration-300 hover:border-accent/30">
-              <div className="relative aspect-[16/7] w-full border-b border-white/8 bg-page">
+            <article className="mt-7 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(12,21,18,0.05)]">
+              <div className="relative aspect-[1377/832] w-full border-b border-line bg-[#f2eff7]">
                 {featured.thumbnail ? (
                   <Image
                     src={featured.thumbnail}
                     alt={`${featured.title} preview`}
                     fill
-                    sizes="(max-width: 1120px) 100vw, 1050px"
-                    className="object-cover"
+                    sizes="(max-width: 1160px) 100vw, 1049px"
+                    className="object-cover object-top"
                   />
                 ) : (
                   <div className="flex size-full items-center justify-center">
-                    <span className="font-mono text-[11px] tracking-[0.18em] text-white/35 uppercase">
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-ink/35 uppercase">
                       {featured.title.split(" — ")[0]}
                     </span>
                   </div>
                 )}
               </div>
 
-              <div className="flex flex-col p-5 sm:p-7">
-                <p className="font-mono text-[10px] tracking-[0.14em] text-white/45 uppercase">
+              <div className="flex flex-col p-6 sm:p-7">
+                <p className="font-mono text-[10px] tracking-[0.14em] text-ink/50 uppercase">
                   {featured.year} · {featured.categories.join(" · ")}
                 </p>
-                <h3 className="font-display mt-3 text-xl leading-snug font-medium tracking-tight text-white sm:text-2xl">
+                <h3 className="font-display mt-2 text-xl leading-snug font-medium tracking-tight text-ink sm:text-2xl">
                   {featured.title.split(" — ")[0]}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{featured.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/65">
+                  {featured.description}
+                </p>
 
                 <ul className="mt-4 flex flex-col gap-2">
                   {featured.highlights?.slice(0, 2).map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex gap-2 text-xs leading-relaxed text-muted sm:text-sm"
+                      className="flex gap-2 text-xs leading-relaxed text-ink/65 sm:text-sm"
                     >
                       <Check
                         className="mt-0.5 size-3.5 shrink-0 text-accent"
@@ -338,74 +326,60 @@ export default function Home() {
                   ))}
                 </ul>
 
-                <Link
-                  href={`/projects/${featured.slug}`}
-                  className="mt-5 inline-flex w-fit items-center gap-2 rounded-xl border border-[#c770ff] bg-[linear-gradient(180deg,#b53bff_0%,#8b16db_100%)] px-5 py-3 text-sm font-bold text-[#1a0a2a] shadow-[0_0_24px_rgba(166,36,245,0.24)] transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  View case study
-                  <ArrowUpRight className="size-4" strokeWidth={2.25} aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          )}
-        </section>
-
-        {/* Education */}
-        <section id="education" className="mt-16 scroll-mt-24 md:mt-20">
-          <SectionHeading kicker={homePage.educationKicker} title={homePage.educationTitle} />
-
-          <div className="mt-6 flex flex-col gap-4">
-            {education.map((item) => (
-              <article
-                key={item.institution}
-                className="rounded-3xl border border-white/8 bg-surface/80 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-accent/30 sm:p-7"
-              >
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10">
-                      <GraduationCap
-                        className="size-5 text-accent"
-                        strokeWidth={1.75}
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+                  <Link
+                    href={`/projects/${featured.slug}`}
+                    className={primaryButton}
+                  >
+                    Case study
+                    <ArrowUpRight
+                      className="size-4"
+                      strokeWidth={2.25}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                  {featured.liveUrl && (
+                    <a
+                      href={featured.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink/70 transition-colors hover:text-accent-deep"
+                    >
+                      Live site
+                      <ArrowUpRight
+                        className="size-3.5"
+                        strokeWidth={2.25}
                         aria-hidden="true"
                       />
-                    </span>
-                    <div>
-                      <h3 className="text-base font-bold tracking-tight text-white sm:text-lg">
-                        {item.degree}
-                      </h3>
-                      <p className="text-sm text-muted">{item.institution}</p>
-                    </div>
-                  </div>
-
-                  <span className="self-start rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-white/70 uppercase">
-                    {item.period}
-                  </span>
+                    </a>
+                  )}
                 </div>
-
-                <p className="mt-5 font-mono text-[11px] text-white/70">{item.detail}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+              </div>
+            </article>
+          </section>
+        )}
 
         {/* Skills */}
         <section id="skills" className="mt-16 scroll-mt-24 md:mt-20">
-          <SectionHeading kicker={homePage.skillsKicker} title={homePage.skillsTitle} />
+          <SectionHeading
+            title={homePage.skillsTitle}
+            highlight={homePage.skillsHighlight}
+          />
 
-          <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((group) => (
               <div
                 key={group.label}
-                className="rounded-2xl border border-white/8 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-accent/25"
+                className="rounded-2xl border border-line bg-white p-5 transition-colors duration-300 hover:border-accent/35"
               >
-                <dt className="font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
+                <dt className="font-mono text-[10px] tracking-[0.18em] text-accent-deep uppercase">
                   {group.label}
                 </dt>
                 <dd className="mt-3 flex flex-wrap gap-1.5">
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-[11px] text-white/80"
+                      className="rounded-md border border-line bg-[#f6f3fa] px-2 py-1 text-[11px] text-ink/70"
                     >
                       {item}
                     </span>
@@ -416,36 +390,9 @@ export default function Home() {
           </dl>
         </section>
 
-        {/* Leadership & achievements */}
-        <section id="leadership" className="mt-16 scroll-mt-24 md:mt-20">
-          <SectionHeading
-            kicker={homePage.achievementsKicker}
-            title={homePage.achievementsTitle}
-          />
-
-          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-            {achievements.map((item) => (
-              <li
-                key={`${item.role}-${item.org}`}
-                className="rounded-2xl border border-white/8 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-accent/25"
-              >
-                <Award className="size-5 text-accent" strokeWidth={1.75} aria-hidden="true" />
-                <p className="mt-3 text-sm font-bold tracking-tight text-white">{item.role}</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted">{item.org}</p>
-                {item.detail && (
-                  <p className="mt-1 font-mono text-[10px] tracking-[0.1em] text-white/50 uppercase">
-                    {item.detail}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-
         {/* Process */}
-        <section id="process" className="mt-16 scroll-mt-24 md:mt-20">
+        <section id="process" className="relative mt-16 scroll-mt-24 md:mt-20">
           <SectionHeading
-            kicker={homePage.processKicker}
             title={homePage.processTitle}
             highlight={homePage.processHighlight}
           />
@@ -453,7 +400,7 @@ export default function Home() {
           <ol className="relative mt-8 flex flex-col gap-5 md:gap-3">
             <span
               aria-hidden="true"
-              className="absolute top-2 bottom-2 left-[15px] w-px border-l border-dashed border-white/15 md:left-1/2"
+              className="absolute top-2 bottom-2 left-[15px] w-px border-l border-dashed border-line md:left-1/2"
             />
             {homePage.processSteps.map((step, index) => (
               <li
@@ -465,18 +412,20 @@ export default function Home() {
                   className="absolute top-4 left-[11px] size-[9px] rounded-full bg-accent md:left-1/2 md:-translate-x-1/2"
                 />
                 <div
-                  className={`rounded-2xl border border-white/8 bg-surface/80 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-accent/25 sm:p-6 ${
+                  className={`rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(12,21,18,0.04)] transition-colors duration-300 hover:border-accent/35 sm:p-6 ${
                     index % 2 === 0 ? "md:col-start-1 md:mr-4" : "md:col-start-2 md:ml-4"
                   }`}
                 >
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-accent">
+                  <p className="inline-flex items-center rounded-md bg-accent-soft px-2 py-1 font-mono text-[10px] tracking-[0.14em] text-accent-deep">
                     {step.number}
                   </p>
-                  <h3 className="font-display mt-2 text-lg font-medium tracking-tight text-white sm:text-xl">
+                  <h3 className="font-display mt-3 text-lg font-medium tracking-tight text-ink sm:text-xl">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
-                  <p className="mt-3 font-mono text-[10px] tracking-[0.1em] text-white/40 uppercase">
+                  <p className="mt-2 text-sm leading-relaxed text-ink/65">
+                    {step.body}
+                  </p>
+                  <p className="mt-3 font-mono text-[10px] tracking-[0.1em] text-ink/50 uppercase">
                     {step.meta}
                   </p>
                 </div>
@@ -486,16 +435,27 @@ export default function Home() {
         </section>
 
         {/* CTA */}
-        <section className="mt-16 rounded-[32px] border border-white/10 bg-surface/80 p-7 text-center shadow-[0_10px_40px_rgba(120,30,200,0.14)] backdrop-blur-sm sm:p-10 md:mt-20">
-          <h2 className="font-display text-xl font-medium tracking-tight text-white sm:text-2xl">
-            {homePage.ctaTitle}
-          </h2>
-          <p className="mx-auto mt-3 max-w-[560px] text-sm leading-relaxed text-muted">
-            {homePage.ctaBody}
-          </p>
+        <section className="mt-16 flex flex-col items-start gap-5 rounded-2xl plum-gradient p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-7 md:mt-20">
+          <div className="flex items-center gap-3">
+            <Image
+              src={links.avatar}
+              alt={person.name}
+              width={44}
+              height={44}
+              className="size-11 shrink-0 rounded-full border border-white/40 object-cover"
+            />
+            <div>
+              <h2 className="font-display text-base font-medium tracking-tight sm:text-lg">
+                {homePage.ctaTitle}
+              </h2>
+              <p className="mt-1 max-w-[560px] text-xs leading-relaxed text-white/85 sm:text-sm">
+                {homePage.ctaBody}
+              </p>
+            </div>
+          </div>
           <Link
             href={links.booking}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[#c770ff] bg-[linear-gradient(180deg,#b53bff_0%,#8b16db_100%)] px-5 py-3 text-sm font-bold text-[#1a0a2a] shadow-[0_0_24px_rgba(166,36,245,0.24)] transition-transform duration-300 hover:-translate-y-0.5"
+            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-accent-deep transition-transform duration-300 hover:-translate-y-0.5"
           >
             {homePage.ctaButton}
             <ArrowUpRight className="size-4" strokeWidth={2.25} aria-hidden="true" />

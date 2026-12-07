@@ -16,6 +16,8 @@ export const links = {
   home: "/",
   booking: "/30-min",
   projects: "/projects",
+  experience: "/experience",
+  education: "/education",
   admin: "/admin",
   adminLogin: "/admin/login",
   calLink: "maruf-mithon/30min",
@@ -26,7 +28,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/maruf-hasan-mithon",
   resume: "/resources/resume/Maruf_Hasan_Mithon_Resume.pdf",
   avatar: "/resources/avatar/profile_img.jpeg",
-  ogImage: "/30-min.png",
+  ogImage: "/brand/30-minute-meeting.webp",
 } as const;
 
 /** Dark purple palette — mirrors the tokens in globals.css. */
@@ -48,8 +50,8 @@ export const colors = {
 export const navItems = [
   { label: "Home", href: "/", icon: "home" },
   { label: "Projects", href: "/projects", icon: "projects" },
-  { label: "Experience", href: "/#experience", icon: "experience" },
-  { label: "Education", href: "/#education", icon: "education" },
+  { label: "Experience", href: "/experience", icon: "experience" },
+  { label: "Education", href: "/education", icon: "education" },
   { label: "Admin", href: "/admin", icon: "admin" },
 ] as const;
 
@@ -102,40 +104,80 @@ export const homePage = {
     "Maruf Hasan Mithon is a full-stack web engineer from Gazipur, Bangladesh, building end-to-end business solutions, marketplaces, booking and real-time systems with Next.js, TypeScript and Node.js.",
   badge: "Available for work",
   heroHey: "Hey, I'm",
-  heroName: "Maruf",
+  heroName: "Mithon",
   heroRole: "Full Stack Developer",
   heroLineOne: "Building SaaS, E-commerce &",
   heroLineTwo: "AI-powered web apps",
   intro:
     "Full-stack web engineer and Computer Science student who turns business problems into complete, user-focused web products — from frontend and backend to deployment.",
-  aboutKicker: "Learn more about me",
+  heroTech: [
+    "React.js",
+    "Next.js",
+    "Express.js",
+    "PostgreSQL",
+    "MongoDB",
+    "Tailwind CSS",
+    "TypeScript",
+  ],
+  aboutTitle: "From C to",
+  aboutHighlight: "shipped products",
   about: [
     {
-      lead: "I'm a Web Developer at Pixwelz LTD.",
-      body: "I build and maintain production web applications end to end — the interface details and the backend features behind them — with React, Next.js and Node.js.",
+      before:
+        "I'm a Web Developer, Designer, and Tech Enthusiast from ",
+      strong: "Gazipur, Bangladesh",
+      after: ".",
     },
     {
-      lead: "I'm studying B.Sc. in Computer Science & Engineering",
-      body: "at German University Bangladesh (2023 — 2027), holding a 3.40 / 4.00 CGPA after six semesters.",
+      before:
+        "I enjoy building modern web applications and exploring new technologies. My focus is on creating clean, responsive, high-performance web products, scalable APIs, and intuitive user interfaces.",
+      strong: "",
+      after: "",
     },
     {
-      lead: "I lead the GUB Programming Club as Vice President",
-      body: "was a NonAcademy Campus Ambassador, and competed at the ICPC Asia Dhaka Regional 2024 with team GUB_Zettabyte.",
-    },
-    {
-      lead: "My first shipped product was Yesly",
-      body: "a wedding-vendor marketplace where couples discover vendors and send booking requests — Next.js, Node.js and MongoDB, with role-based dashboards for both sides.",
+      before: "I mainly work with ",
+      strong:
+        "React.js, Next.js, Express.js, PostgreSQL, MongoDB, Tailwind CSS, and TypeScript",
+      after: ".",
     },
   ],
-  aboutNote:
-    "The fastest way to know whether we'd work well together is a 30-minute call — no pitch, just the problem you're trying to solve.",
+  aboutTimeline: [
+    {
+      label: "University",
+      period: "First year",
+      body: "My programming journey started during my first year at university, where I was introduced to C and C++.",
+    },
+    {
+      label: "Competitive programming",
+      period: "LeetCode · HackerRank · Codeforces",
+      body: "I explored competitive programming and solved problems on those platforms, gradually developing my logical thinking and problem-solving skills.",
+    },
+    {
+      label: "ICPC Asia Dhaka Regional",
+      period: "2024",
+      body: "I participated in the ICPC Asia Dhaka Regional Contest at Daffodil International University (DIU). It was a valuable experience that introduced me to the competitive programming environment.",
+    },
+    {
+      label: "Web development",
+      period: "June 2026",
+      body: "My dedicated web development journey started in June 2026. I began exploring HTML, CSS and JavaScript, gradually moving into modern frontend and backend technologies.",
+    },
+    {
+      label: "Today",
+      period: "Full-stack · FDE",
+      body: "I'm focused on full-stack web development, building real-world applications, developing scalable APIs and continuously improving my technical skills. I love turning ideas into functional digital experiences. Alongside that, I'm exploring forward-deployed engineering (FDE) — staying close to the problem and the people who own it, shipping fast and shaping the product as I build.",
+    },
+  ],
+  aboutQuote:
+    "The best time to start was yesterday. The second best time is right now.",
   experienceKicker: "01 — Experience",
   experienceTitle: "Engineering in production.",
   experienceHighlight: "Real users, real load.",
   educationKicker: "02 — Education",
   educationTitle: "Where I'm learning",
   skillsKicker: "03 — Toolkit",
-  skillsTitle: "Tools I reach for",
+  skillsTitle: "Tools I",
+  skillsHighlight: "reach for",
   achievementsKicker: "04 — Leadership",
   achievementsTitle: "Beyond the code",
   processKicker: "05 — How I work",

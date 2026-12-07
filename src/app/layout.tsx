@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://30-minute-meeting.vercel.app/30-min"),
+  metadataBase: new URL("https://30-minute-meeting.vercel.app"),
 
   title: "Book a Free 30-Minute Call",
 
@@ -32,7 +32,23 @@ export const metadata: Metadata = {
     title: "Book a Free 30-Minute Call",
     description:
       "A quick 30-minute call to discuss your project, ideas, and how we can work together.",
-      type: "website",
+    type: "website",
+    images: [
+      {
+        url: "https://30-minute-meeting.vercel.app/brand/30-minute-meeting.webp",
+        width: 1600,
+        height: 900,
+        alt: "30-Minute Meeting",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Book a Free 30-Minute Call",
+    description:
+      "A quick 30-minute call to discuss your project, ideas, and how we can work together.",
+    images: ["https://30-minute-meeting.vercel.app/brand/30-minute-meeting.webp"],
   },
 };
 
@@ -42,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full bg-page font-sans text-white antialiased">
+      <body className="min-h-full bg-paper font-sans text-ink antialiased">
         {children}
       </body>
     </html>

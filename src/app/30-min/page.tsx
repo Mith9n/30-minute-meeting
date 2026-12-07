@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import BackgroundGlow from "@/components/BackgroundGlow";
 import BookingCard from "@/components/BookingCard";
 import DockNav from "@/components/DockNav";
 import MobileMenu from "@/components/MobileMenu";
@@ -22,8 +21,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: links.ogImage,
-        width: 1200,
-        height: 627,
+        width: 1600,
+        height: 900,
         alt: bookingPage.ogImageAlt,
       },
     ],
@@ -48,8 +47,7 @@ const personJsonLd = {
 
 export default function BookingPage() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden pb-32 md:pb-20">
-      <BackgroundGlow />
+    <main className="relative min-h-screen overflow-x-hidden pb-16 md:pb-20">
       <DockNav />
       <MobileMenu />
       <ResumeButton />

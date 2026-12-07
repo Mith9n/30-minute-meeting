@@ -37,10 +37,10 @@ export default function Hero() {
       {/* Badge */}
       <motion.div
         variants={item}
-        className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 backdrop-blur-md"
+        className="inline-flex items-center gap-2.5 rounded-full border border-line bg-[#f3eff8] px-4 py-2 backdrop-blur-md"
       >
         <span className="pulse-dot size-2 rounded-full bg-accent" />
-        <span className="font-mono text-[11px] tracking-[0.14em] text-white/80 uppercase">
+        <span className="font-mono text-[11px] tracking-[0.14em] text-ink/80 uppercase">
           {bookingPage.badge}
         </span>
       </motion.div>
@@ -48,13 +48,13 @@ export default function Hero() {
       {/* Heading + avatar */}
       <motion.h1
         variants={item}
-        className="font-display mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[44px] leading-[1.05] font-medium tracking-tight text-white sm:text-6xl md:mt-8 md:text-[88px] lg:text-[96px]"
+        className="font-display mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[44px] leading-[1.05] font-medium tracking-tight text-ink sm:text-6xl md:mt-8 md:text-[88px] lg:text-[96px]"
       >
         <span>{bookingPage.headingLead}</span>
         <span className="text-accent">
           {bookingPage.headingHighlight}
         </span>
-        <span className="inline-flex size-12 items-center justify-center rounded-full bg-[linear-gradient(140deg,#c770ff,#8b16db_55%,#3b0764)] p-[2px] shadow-[0_0_22px_rgba(166,36,245,0.18)] md:size-[72px]">
+        <span className="inline-flex size-12 items-center justify-center rounded-full bg-[linear-gradient(140deg,#6a0fb0,#3f0866_55%,#14051f)] p-[2px] shadow-[0_0_22px_rgba(166,36,245,0.18)] md:size-[72px]">
           <Image
             src={links.avatar}
             alt={bookingPage.avatarAlt}
@@ -69,7 +69,7 @@ export default function Hero() {
       {/* Description */}
       <motion.p
         variants={item}
-        className="mt-6 max-w-[820px] text-base leading-relaxed text-white/85 sm:text-lg md:text-[22px]"
+        className="mt-6 max-w-[820px] text-base leading-relaxed text-ink/85 sm:text-lg md:text-[22px]"
       >
         {bookingPage.description}
       </motion.p>
@@ -77,12 +77,12 @@ export default function Hero() {
       {/* Info pill */}
       <motion.div
         variants={item}
-        className="mt-7 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2.5 backdrop-blur-md md:px-5"
+        className="mt-7 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-line bg-[#f3eff8] px-4 py-2.5 backdrop-blur-md md:px-5"
       >
-        <span className="font-mono text-[11px] text-white/70 md:text-xs">
+        <span className="font-mono text-[11px] text-ink/70 md:text-xs">
           {bookingPage.pill.left}
         </span>
-        <span className="size-1 rounded-full bg-white/30" aria-hidden="true" />
+        <span className="size-1 rounded-full bg-ink/20" aria-hidden="true" />
         <span className="font-mono text-[11px] font-bold text-accent md:text-xs">
           {bookingPage.pill.right}
         </span>
@@ -98,7 +98,7 @@ export default function Hero() {
           href={links.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md bg-[rgba(37,211,102,0.15)] px-2.5 py-0.5 text-[#4ADE80] transition-colors hover:bg-[rgba(37,211,102,0.25)] hover:text-[#6EE7A0]"
+          className="inline-flex items-center gap-1.5 rounded-md bg-[rgba(37,211,102,0.14)] px-2.5 py-0.5 text-[#15803d] transition-colors hover:bg-[rgba(37,211,102,0.24)] hover:text-[#14532d]"
         >
           <WhatsAppIcon className="size-3.5" />
           WhatsApp
@@ -108,7 +108,7 @@ export default function Hero() {
           href={links.telegram}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md bg-[rgba(56,170,235,0.15)] px-2.5 py-0.5 text-[#5BC0F8] transition-colors hover:bg-[rgba(56,170,235,0.25)] hover:text-[#7DD3FC]"
+          className="inline-flex items-center gap-1.5 rounded-md bg-[rgba(56,170,235,0.14)] px-2.5 py-0.5 text-[#0369a1] transition-colors hover:bg-[rgba(56,170,235,0.24)] hover:text-[#075985]"
         >
           <Send className="size-3.5" strokeWidth={2} aria-hidden="true" />
           Telegram

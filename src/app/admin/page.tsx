@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { LogOut } from "lucide-react";
-import BackgroundGlow from "@/components/BackgroundGlow";
 import DockNav from "@/components/DockNav";
 import AdminStudio from "@/components/AdminStudio";
 import { signOut } from "@/app/admin/actions";
@@ -22,7 +21,6 @@ export default async function AdminPage() {
 
   return (
     <main className="relative min-h-screen overflow-x-hidden pb-32 md:pb-24">
-      <BackgroundGlow />
       <DockNav />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col px-5 pt-24 sm:px-6 sm:pt-28 md:pt-32">
@@ -34,7 +32,7 @@ export default async function AdminPage() {
           <form action={signOut}>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] text-white/60 uppercase transition-colors hover:border-white/25 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-[#f3eff8] px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] text-ink/60 uppercase transition-colors hover:border-ink/25 hover:text-ink"
             >
               <LogOut className="size-3" strokeWidth={2} aria-hidden="true" />
               {adminPage.signOut}
@@ -42,7 +40,7 @@ export default async function AdminPage() {
           </form>
         </div>
 
-        <h1 className="font-display mt-4 max-w-[820px] text-[30px] leading-[1.12] font-medium tracking-tight text-white sm:text-[44px] md:text-[56px]">
+        <h1 className="font-display mt-4 max-w-[820px] text-[30px] leading-[1.12] font-medium tracking-tight text-ink sm:text-[44px] md:text-[56px]">
           {adminPage.title}{" "}
           <span className="text-accent">{adminPage.highlight}</span>
         </h1>
@@ -51,7 +49,7 @@ export default async function AdminPage() {
           {adminPage.intro}
         </p>
 
-        <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-white/35 uppercase">
+        <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-ink/35 uppercase">
           {adminPage.sessionNote}
         </p>
 
